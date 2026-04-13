@@ -1,23 +1,71 @@
-<!doctype html>
-<html lang="en">
+---
+import '../styles/global.css';
+const { title } = Astro.props;
+---
+<html lang="fr">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>{title}</title>
 	</head>
-	<body>
-		<slot />
+	<body class="bg-stone-50 text-stone-900 font-sans selection:bg-rose-100">
+		<nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-stone-200 px-6 py-4">
+			<div class="max-w-7xl mx-auto flex justify-between items-center">
+				<a href="/" class="text-2xl font-serif italic text-stone-900">L'Instant Douceur by LIPSC</a>
+				
+				<div class="hidden md:flex space-x-8 text-xs uppercase tracking-[0.2em] font-medium items-center">
+					<a href="/#soins" class="hover:text-rose-500 transition">Soins</a>
+					<a href="/galerie" class="hover:text-rose-500 transition">Galerie</a>
+					<a href="http://localhost/gestion-rdv/" 
+  					target="_blank"
+							class="bg-stone-900 text-white px-5 py-2 rounded-sm hover:bg-rose-600 transition">Réserver</a>
+				</div>
+
+				<button id="menu-btn" class="md:hidden flex flex-col space-y-1.5 p-2">
+					<span class="w-6 h-0.5 bg-stone-900"></span>
+					<span class="w-6 h-0.5 bg-stone-900"></span>
+				</button>
+			</div>
+
+			<div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white border-b border-stone-200 p-6 flex flex-col space-y-4 text-center">
+				<a href="/#soins" class="mobile-link py-2">Soins</a>
+				<a href="/galerie" class="mobile-link py-2">Galerie</a>
+				<button data-cal-link="TON_IDENTIFIANT/soin-visage" class="py-2 text-rose-600 font-bold uppercase tracking-widest">Réserver</button>
+			</div>
+		</nav>
+
+		<main class="pt-24"> <slot />
+		</main>
+
+		<footer class="bg-stone-900 text-stone-300 py-20 px-6 border-t border-stone-700">
+			<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10 text-center md:text-left">
+				<a href="/" class="text-2xl font-serif italic text-white">L'Instant Douceur By LIPSC</a>
+				<div class="flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-8 text-xs uppercase tracking-[0.2em]">
+					<a href="/#soins" class="hover:text-rose-400 transition">Soins</a>
+					<a href="/galerie" class="hover:text-rose-400 transition">Galerie</a>
+				</div>
+				<p class="text-[10px] text-stone-500">© 2026 L'Instant Douceur By LIPSC —  Paris 12 , Ile de France. Mentions Légales 06.13.19.70.74</p>
+			</div>
+		</footer>
+
+		<script is:inline>
+			(function (C, A, L) {
+				let p = function (a, ar) { a.q.push(ar); };
+				let d = C.document; C.Cal = C.Cal || function () {
+					let cal = C.Cal; let ar = arguments;
+					if (!cal.q) { cal.q = []; p(cal, ar); } else { p(cal, ar); }
+				};
+				let s = d.createElement("script"); s.src = A; s.async = true; d.head.appendChild(s);
+			})(window, "https://app.cal.com/embed/embed.js");
+			Cal("init", { origin: "https://app.cal.com" });
+		</script>
+		
+		<script>
+			const btn = document.getElementById('menu-btn');
+			const menu = document.getElementById('mobile-menu');
+			const links = document.querySelectorAll('.mobile-link');
+			btn?.addEventListener('click', () => menu?.classList.toggle('hidden'));
+			links.forEach(link => link.addEventListener('click', () => menu?.classList.add('hidden')));
+		</script>
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>

@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* C'est ici que tu définis tes personnalisations si besoin */
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --color-rose-beauty: #fbfaf9;
+}

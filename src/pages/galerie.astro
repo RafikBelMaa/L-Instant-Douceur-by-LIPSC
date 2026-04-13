@@ -1,0 +1,107 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Liste des réalisations (Images et Vidéos)
+const réalisations = [
+	{ src: "carrousel/Vi1.mp4", alt: "Pose de vernis semi-permanent", type: "video" }, // Chemin corrigé
+	{ src: "carrousel/Vi2.mp4", alt: "Soin visage Hydrafacial", type: "video" },
+	{ src: "carrousel/Vi3.jpeg", alt: "Massage signature", type: "image" },
+	{ src: "carrousel/Vi4.jpeg", alt: "Maquillage dee mariée", type: "image" },
+  { src: "carrousel/Vi5.jpeg", alt: "Maquillage dea mariée", type: "image" },
+  { src: "carrousel/Vi6.mp4", alt: "Maquillage des mariée", type: "video" }
+];
+---
+
+<Layout title="Nos Réalisations | L'Instant Douceur">
+	<header class="h-[60vh] flex items-center justify-center bg-stone-100 text-center px-6">
+		<div class="max-w-xl">
+			<h1 class="text-6xl font-serif mb-6 leading-tight italic">Découvrez notre art</h1>
+			<p class="text-stone-500 mb-10 text-lg font-light leading-relaxed">Parcourez notre galerie et laissez-vous inspirer.</p>
+		</div>
+	</header>
+
+	<section class="py-32 px-6 max-w-7xl mx-auto">
+		<h2 class="text-4xl font-serif text-center mb-16 italic">Nos Réalisations</h2>
+		
+		<div id="carousel" class="relative overflow-hidden w-full aspect-square md:aspect-[3/2] bg-white border border-stone-200 rounded-sm shadow-sm">
+			<div id="carousel-inner" class="flex transition-transform duration-700 ease-out h-full">
+				{réalisations.map((item) => (
+					<div class="flex-none w-full h-full p-4 md:p-8 flex flex-col items-center justify-center text-center">
+						
+						{/* LOGIQUE : On choisit la balise selon le type de fichier */}
+						{item.type === "video" ? (
+							<video 
+								src={item.src} 
+								autoplay loop muted playsinline 
+								class="max-h-[85%] max-w-full rounded-sm object-contain mb-6"
+							/>
+						) : (
+							<img 
+								src={item.src} 
+								alt={item.alt} 
+								class="max-h-[85%] max-w-full rounded-sm object-contain mb-6" 
+							/>
+						)}
+						
+						<p class="text-stone-500 text-sm italic">{item.alt}</p>
+					</div>
+				))}
+			</div>
+			
+			<button id="prev-btn" class="absolute top-1/2 left-4 -translate-y-1/2 size-12 rounded-full bg-white/80 backdrop-blur-sm border border-stone-300 text-stone-900 flex items-center justify-center text-xl hover:bg-stone-900 hover:text-white transition z-10">‹</button>
+			<button id="next-btn" class="absolute top-1/2 right-4 -translate-y-1/2 size-12 rounded-full bg-white/80 backdrop-blur-sm border border-stone-300 text-stone-900 flex items-center justify-center text-xl hover:bg-stone-900 hover:text-white transition z-10">›</button>
+			
+			<div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex space-x-3 z-10">
+				{réalisations.map((_, index) => (
+					<button class="carousel-dot size-2.5 rounded-full border border-stone-400 bg-white hover:bg-stone-900 transition" data-index={index}></button>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="bg-rose-50 text-stone-900 py-24 px-6 text-center border-t border-rose-100">
+		<h2 class="text-3xl font-serif mb-6 italic">Prêt(e) pour votre moment de douceur ?</h2>
+		<a href="http://localhost/gestion-rdv/" 
+  target="_blank" class="inline-block bg-stone-900 text-white px-10 py-4 uppercase text-xs tracking-[0.3em] hover:bg-rose-600 transition-all duration-500 shadow-xl">Prendre Rendez-vous</a>
+	</section>
+
+	<script>
+		const carouselInner = document.getElementById('carousel-inner');
+		const prevBtn = document.getElementById('prev-btn');
+		const nextBtn = document.getElementById('next-btn');
+		const dots = document.querySelectorAll('.carousel-dot');
+		
+		let currentIndex = 0;
+		const totalItems = dots.length;
+		
+		function updateCarousel() {
+			if (carouselInner) {
+				carouselInner.style.transform = `translateX(-${currentIndex * 100}%)`;
+			}
+			dots.forEach((dot, index) => {
+				dot.classList.toggle('bg-stone-900', index === currentIndex);
+				dot.classList.toggle('bg-white', index !== currentIndex);
+			});
+		}
+		
+		nextBtn?.addEventListener('click', () => {
+			currentIndex = (currentIndex + 1) % totalItems;
+			updateCarousel();
+		});
+		
+		prevBtn?.addEventListener('click', () => {
+			currentIndex = (currentIndex - 1 + totalItems) % totalItems;
+			updateCarousel();
+		});
+		
+		dots.forEach(dot => {
+			dot.addEventListener('click', (e) => {
+				const target = e.target as HTMLElement;
+				currentIndex = parseInt(target.dataset.index || "0");
+				updateCarousel();
+			});
+		});
+		
+		updateCarousel();
+	</script>
+</Layout>

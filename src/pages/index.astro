@@ -1,11 +1,159 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// Données fictives pour la démonstration (l'esthéticienne pourra les changer plus tard)
+const marques = ["Clarins", "Sisley", "Biologique Recherche", "Nuxe"]; // Remplacer par des images
+const benefices = [
+	{ title: "Relaxation Profonde", desc: "Un moment hors du temps pour évacuer le stress du quotidien." },
+	{ title: "Éclat Révélé", desc: "Des soins experts pour un teint radieux et unifié dès la première séance." },
+	{ title: "Expertise Personnalisée", desc: "Un diagnostic de peau approfondi pour un soin parfaitement adapté." }
+];
+const etapes = ["1. Consultation", "2. Diagnostic", "3. Soin Expert", "4. Conseils"];
+const tarifs = [
+	{ title: "Soin Visage Hydrafacial", price: "80€", duration: "1h", desc: "Nettoyage profond, hydratation intense." },
+	{ title: "Massage Signature", price: "95€", duration: "1h15", desc: "Détente musculaire totale, huiles bio." },
+	{ title: "Manucure Complète", price: "40€", duration: "45min", desc: "Soin cuticules, forme, vernis classique." }
+];
+const faq = [
+	{ question: "Quels produits utilisez-vous ?", answer: "Nous travaillons avec des marques haut de gamme, bio et naturelles pour respecter toutes les peaux." },
+	{ question: "Où se trouve le salon ?", answer: "Nous sommes situés au 124 Rue de la Beauté à Bordeaux." },
+	{ question: "Quels sont vos horaires d'ouverture ?", answer: "Du Mardi au Samedi, de 9h à 19h." }
+];
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="L'Instant Douceur | Salon d'Esthétique">
+	<header class="py-20 px-6 max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-16 fade-in">
+		<div class="flex-1 text-center md:text-left">
+			<h1 class="text-6xl md:text-8xl font-serif leading-tight">Votre beauté, <br/><span class="italic text-rose-400 underline decoration-rose-200 decoration-4">notre art.</span></h1>
+			<p class="text-stone-500 max-w-lg mx-auto md:mx-0 mb-10 text-xl font-light leading-relaxed">Une pause sensorielle unique dédiée à votre bien-être, où chaque soin est une création sur-mesure.</p>
+			<button data-cal-link="TON_IDENTIFIANT/soin-visage" class="inline-block bg-stone-900 text-white px-10 py-4 uppercase text-xs tracking-[0.3em] hover:bg-rose-500 transition-colors duration-500">Explorer nos prestation</button>
+		</div>
+		<div class="flex-1 aspect-video bg-stone-200 border border-stone-300 rounded-sm overflow-hidden shadow-2xl group relative">
+    <video 
+      src="/index/fictif.mp4" 
+      controls  
+      class="w-full h-full object-cover"
+			muted
+    >
+      Votre navigateur ne supporte pas la lecture de vidéos.
+    </video>
+    <div class="absolute inset-0 bg-rose-500/5 pointer-events-none group-hover:bg-transparent transition-colors duration-700"></div>
+</div>
+	</header>
+
+	<section class="bg-white py-12 px-6 border-y border-stone-200">
+		<div class="max-w-7xl mx-auto flex flex-wrap justify-around items-center gap-8 grayscale opacity-60">
+			{marques.map(marque => (
+				<div class="text-stone-500 text-sm font-bold tracking-widest">[Logo {marque}]</div>
+			))}
+		</div>
+	</section>
+
+	<section id="soins" class="py-32 px-6 max-w-7xl mx-auto fade-in">
+		<h2 class="text-4xl font-serif text-center mb-16 italic">Révélez votre éclat</h2>
+		<div class="grid md:grid-cols-3 gap-8">
+			{benefices.map(b => (
+				<div class="bg-white p-8 border border-stone-200 rounded-sm flex flex-col items-center text-center">
+					<div class="size-12 rounded-full bg-rose-100 text-rose-500 flex items-center justify-center mb-6 text-xl">✨</div>
+					<h3 class="text-xl font-medium tracking-tight mb-3">{b.title}</h3>
+					<p class="text-stone-500 font-light leading-relaxed">{b.desc}</p>
+				</div>
+			))}
+		</div>
+	</section>
+
+	<section class="bg-stone-900 text-stone-300 py-24 px-6 fade-in">
+		<div class="max-w-5xl mx-auto">
+			<h2 class="text-4xl font-serif text-center mb-16 text-white italic">Comment ça marche ?</h2>
+			<div class="flex flex-col md:flex-row gap-8 justify-between">
+				{etapes.map((etape, index) => (
+					<div class="flex-1 flex flex-col items-center text-center">
+						<div class="size-16 rounded-full border-2 border-rose-300 text-rose-300 flex items-center justify-center mb-6 text-2xl font-light">{index + 1}</div>
+						<h3 class="text-xl font-medium tracking-tight text-white mb-3">{etape}</h3>
+						<p class="text-stone-400 font-light">Une approche unique en {index + 1} étape(s) pour un résultat optimal.</p>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="py-32 px-6 max-w-7xl mx-auto fade-in">
+		<h2 class="text-4xl font-serif text-center mb-16 italic">La carte des douceurs</h2>
+		<div class="grid md:grid-cols-3 gap-8 mb-16">
+			{tarifs.map(s => (
+				<div class="bg-white p-8 border border-stone-200 rounded-sm group">
+					<div class="flex justify-between items-baseline mb-3">
+						<h3 class="text-2xl font-serif tracking-tight group-hover:text-rose-600 transition-colors duration-300">{s.title}</h3>
+						<span class="text-3xl font-light text-rose-300">{s.price}</span>
+					</div>
+					<p class="text-stone-400 mt-1 italic text-sm mb-6">{s.desc} • {s.duration}</p>
+					<button data-cal-link="TON_IDENTIFIANT/soin-visage" class="w-full bg-stone-100 text-stone-700 py-3 rounded-sm uppercase text-xs tracking-widest hover:bg-stone-900 hover:text-white transition-colors duration-500">Réserver</button>
+				</div>
+			))}
+		</div>
+		<div class="text-center">
+			<button data-cal-link="TON_IDENTIFIANT/tout-afficher" class="inline-block border border-stone-900 px-10 py-4 uppercase text-xs tracking-[0.3em] hover:bg-stone-900 hover:text-white transition-all duration-500">Voir tous les soins</button>
+		</div>
+	</section>
+
+	<section class="bg-rose-50 py-32 px-6 border-y border-rose-100 fade-in">
+		<div class="max-w-7xl mx-auto">
+			<h2 class="text-4xl font-serif text-center mb-16 italic">Vos mots de douceur</h2>
+			<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+				{/* Témoignage fictif */}
+				{[...Array(3)].map((_, i) => (
+					<div class="bg-white p-8 border border-rose-100 rounded-sm">
+						<div class="flex items-center gap-4 mb-6">
+							<div class="size-14 rounded-full bg-stone-200"></div> {/* Photo factice */}
+							<div>
+								<p class="font-medium">Sophie L.</p>
+								<p class="text-sm text-stone-400">Soin Visage Hydrafacial • Mars 2026</p>
+							</div>
+						</div>
+						<p class="text-stone-500 font-light leading-relaxed italic">"Une expérience incroyable. Je suis ressortie du salon avec une peau éclatante et un sentiment de détente absolue. Merci !"</p>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="py-32 px-6 max-w-4xl mx-auto fade-in">
+		<h2 class="text-4xl font-serif text-center mb-16 italic">Questions Fréquentes</h2>
+		<div class="grid gap-8">
+			{faq.map(item => (
+				<div class="bg-white p-8 border border-stone-200 rounded-sm">
+					<h3 class="text-xl font-medium tracking-tight mb-3">{item.question}</h3>
+					<p class="text-stone-500 font-light leading-relaxed">{item.answer}</p>
+				</div>
+			))}
+		</div>
+	</section>
+
+	<section class="bg-stone-900 text-white py-24 px-6 text-center fade-in">
+		<h2 class="text-4xl font-serif mb-6 italic">Prêt(e) pour un moment de détente ?</h2>
+		<p class="text-stone-400 max-w-md mx-auto mb-10 text-lg font-light leading-relaxed">Faites le premier pas vers votre bien-être et réservez votre créneau en ligne.</p>
+		<a 
+  href="http://localhost/gestion-rdv/" 
+  target="_blank" 
+  class="inline-block bg-white text-stone-900 px-10 py-4 uppercase text-xs tracking-[0.3em] hover:bg-rose-500 hover:text-white transition-colors duration-500 shadow-xl"
+>
+  Prendre Rendez-vous
+</a>
+	</section>
+
+	<script>
+		// Animation de défilement
+		const observer = new IntersectionObserver((entries) => {
+			entries.forEach(entry => {
+				if (entry.isIntersecting) {
+					entry.target.classList.add('opacity-100', 'translate-y-0');
+					entry.target.classList.remove('opacity-0', 'translate-y-10');
+				}
+			});
+		});
+		document.querySelectorAll('.fade-in').forEach(el => {
+			el.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-[1200ms]', 'ease-out');
+			observer.observe(el);
+		});
+	</script>
 </Layout>
